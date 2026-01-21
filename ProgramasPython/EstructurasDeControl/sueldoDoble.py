@@ -23,9 +23,11 @@ rate_per_hour = float(input("Type the rate per hour: "))
 if hours_worked > 40:
     salary = (40 * rate_per_hour) + ((hours_worked - 40) * rate_per_hour * 2)
     extra_hours = hours_worked - 40
-else:
+elif hours_worked > 0 and hours_worked <= 40:
     salary = hours_worked * rate_per_hour
     extra_hours = 0
+else:
+    print("Error")
 
 # Mostrar resultados
 output = f"""====== Employee Salary Details ======\n
