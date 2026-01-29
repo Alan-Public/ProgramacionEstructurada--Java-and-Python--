@@ -12,8 +12,9 @@ public class Menu {
                 "Elegir Opcion: "
                 ;
         
-        opcion = JOptionPane.showInputDialog(null, menu);
         do {
+            opcion = JOptionPane.showInputDialog(null, menu);
+            
             switch (opcion.toUpperCase()) {
                 case "1":
                 case "A":
