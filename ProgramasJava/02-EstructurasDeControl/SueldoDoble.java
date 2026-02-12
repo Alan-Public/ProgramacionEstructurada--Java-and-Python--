@@ -29,11 +29,13 @@ public class SueldoDoble {
         ratePerHour = Double.parseDouble(JOptionPane.showInputDialog("Enter the rate per hour:"));
 
         //Calculo de sueldo
-        if (hoursWorked > 40) {
+        if (hoursWorked > 40 ) {
             extraHours = hoursWorked - 40;
             salary = (40 * ratePerHour) + (extraHours * ratePerHour * 2);
-        } else {
+        } else if (hoursWorked > 0 && hoursWorked <= 40) {
             salary = hoursWorked * ratePerHour;
+        }else{
+            JOptionPane.showMessageDialog(null, "Error");
         }
 
         //Salida de datos
