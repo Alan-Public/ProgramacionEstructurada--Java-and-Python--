@@ -11,22 +11,25 @@ public class programasConWhile {
         en la semana cada vendedor por concepto de comisiones por las tres ventas realizadas, y
         cuanto tomando en cuenta su sueldo base y sus comisiones. */
 
+        // Declaracion de Variables
         String output="";
         int sellers = 0, numberOfSales = 0;
         double baseSalary = 0.0, sale = 0.0, totalSalary = 0.0, comision = 0.0;
 
+        // Inicio del ciclo  para el menu
         do {
             opcion = JOptionPane.showInputDialog(null, crearMenu());
             
             switch (opcion.toUpperCase()) {
                 case "1":
                 case "A":
-                    // JOptionPane.showMessageDialog(null, "Opcion 1");
+                    // Pedir datos de entrada con validacion de ciclo do-while
                     do {
                         sellers = Integer.parseInt(JOptionPane.showInputDialog("Enter the number of sellers"));
                         baseSalary = Double.parseDouble(JOptionPane.showInputDialog("Enter the base salary for each seller"));
                     } while (sellers <= 0 || baseSalary <= 0);
 
+                    // Pedir montos de ventas  y acumularlos. Validacion de ciclo for para las ventas
                     while(sellers > 0){
                         numberOfSales = Integer.parseInt(JOptionPane.showInputDialog("Enter the number of sales for the seller " + sellers));
                         for(int i = 1; i <= numberOfSales; i++){
@@ -39,8 +42,10 @@ public class programasConWhile {
                         }
                         sellers--;
                     }
+                    // Suma final del salario total
                     totalSalary = baseSalary+comision;
 
+                    // Datos de salida
                     output += "Seller number -" + sellers + "\n" +
                             "Sales' comision = " + comision + "\n" +
                             "Total Salary = "+ totalSalary;
@@ -49,6 +54,7 @@ public class programasConWhile {
                     break;
                 case "2":
                 case "S":
+                    // Mensaje de salida
                     JOptionPane.showMessageDialog(null, "Exit");
                     sentinel = false;
                     
@@ -59,6 +65,8 @@ public class programasConWhile {
         } while (sentinel);
     }
     public static String crearMenu(){
+
+        // Creacion del menu principal
         return"===== General Menu =====\n"+
                 "1/A)Salary definition\n"+
                 "2/S)Exit\n"+
